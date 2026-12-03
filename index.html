@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cambridge B1 Preliminary for Schools — Speaking Exam Simulator</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & ACADEMIC PALETTE
+       ========================================================================== */
+    :root {
+      --navy-950: #0b162c;
+      --navy-900: #112240;
+      --navy-800: #1d3557;
+      --navy-700: #2b4c7e;
+      --ivory-50: #fdfcf9;
+      --ivory-100: #f7f4ed;
+      --ivory-200: #ece6d8;
+      --card-bg: #ffffff;
+      --teal-600: #0d7a6d;
+      --teal-500: #129485;
+      --teal-100: #e0f5f2;
+      --amber-600: #b45309;
+      --amber-100: #fef3c7;
+      --rose-600: #be123c;
+      --rose-100: #ffe4e6;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --border-color: #e4dfd3;
+      --shadow-sm: 0 1px 3px rgba(17, 34, 64, 0.06);
+      --shadow-md: 0 6px 18px rgba(17, 34, 64, 0.08);
+      --shadow-lg: 0 12px 32px rgba(17, 34, 64, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--ivory-100);
+      color: var(--slate-900);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       HEADER & TOP NAVIGATION
+       ========================================================================== */
+    header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .progress-bar-mini {
+      width: 72px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-mini-fill {
+      height: 100%;
+      background: #34d399;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-header.active {
+      background: var(--teal-500);
+      border-color: var(--teal-500);
+    }
+
+    /* ==========================================================================
+       EXAM TIPS & REMINDERS BANNER
+       ========================================================================== */
+    .tips-banner {
+      background: var(--amber-100);
+      border-bottom: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 0.85rem 1.5rem;
+      transition: all 0.25s ease;
+    }
+
+    .tips-banner.hidden {
+      display: none;
+    }
+
+    .tips-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .tips-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .tips-badge {
+      background: var(--amber-600);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & PART TABS
+       ========================================================================== */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      flex: 1;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--navy-700);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .tab-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-600);
+    }
+
+    .tab-btn.active .tab-label {
+      color: #5eead4;
+    }
+
+    .tab-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .tab-sub {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+    }
+
+    .tab-btn.active .tab-sub {
+      color: #cbd5e1;
+    }
+
+    /* ==========================================================================
+       CARDS, BUTTONS & SHARED UI
+       ========================================================================== */
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--ivory-200);
+    }
+
+    .card-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--navy-900);
+    }
+
+    .card-header p {
+      color: var(--slate-500);
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      min-height: 42px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-700);
+    }
+
+    .btn-teal {
+      background: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: var(--teal-500);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: var(--slate-300);
+      color: var(--slate-700);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--ivory-100);
+      border-color: var(--navy-800);
+    }
+
+    .btn-danger {
+      background: var(--rose-600);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #9f1239;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      min-height: 36px;
+    }
+
+    /* ==========================================================================
+       AUDIO RECORDER WIDGET
+       ========================================================================== */
+    .recorder-box {
+      background: var(--ivory-50);
+      border: 1px solid var(--ivory-200);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    .recorder-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .rec-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--rose-600);
+      background: var(--rose-100);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--rose-600);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 0.75rem;
+      height: 38px;
+      border-radius: 8px;
+    }
+
+    .mic-fallback-note {
+      font-size: 0.82rem;
+      color: var(--slate-500);
+      margin-top: 0.5rem;
+    }
+
+    /* ==========================================================================
+       PART 1 & PART 4 QUESTION STAGE / LIST VIEW
+       ========================================================================== */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--ivory-100);
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--slate-700);
+    }
+
+    .mode-switch button.active {
+      background: #ffffff;
+      color: var(--navy-900);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .teleprompter {
+      background: linear-gradient(180deg, var(--ivory-50) 0%, #ffffff 100%);
+      border: 2px solid var(--navy-800);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .q-counter {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-600);
+      margin-bottom: 0.5rem;
+    }
+
+    .q-prompt {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: var(--navy-950);
+      line-height: 1.35;
+      margin-bottom: 1.25rem;
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .helper-drawer {
+      background: var(--teal-100);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+      color: #115e59;
+      font-size: 0.92rem;
+    }
+
+    .helper-drawer h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+
+    .checklist-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--slate-300);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--teal-600);
+      cursor: pointer;
+    }
+
+    .notes-area {
+      width: 100%;
+      margin-top: 0.85rem;
+      padding: 0.75rem;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      min-height: 70px;
+      background: #ffffff;
+    }
+
+    .notes-area:focus {
+      outline: 2px solid var(--teal-500);
+      border-color: transparent;
+    }
+
+    .q-list-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      margin-bottom: 0.85rem;
+      background: var(--ivory-50);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .q-list-item.practiced {
+      border-left: 5px solid var(--teal-600);
+      background: #ffffff;
+    }
+
+    /* ==========================================================================
+       PART 2 — PHOTO DESCRIPTION & 1-MINUTE RING TIMER
+       ========================================================================== */
+    .part2-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .part2-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .photo-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .photo-frame {
+      background: #f8fafc;
+      border: 3px solid var(--navy-900);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .photo-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .photo-caption {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .timer-card {
+      background: var(--ivory-50);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .ring-wrapper {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 0.85rem;
+    }
+
+    .ring-wrapper svg {
+      transform: rotate(-90deg);
+      width: 136px;
+      height: 136px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--ivory-200);
+      stroke-width: 10;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--teal-600);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 364.4;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.35s linear, stroke 0.3s ease;
+    }
+
+    .ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-seconds {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1;
+    }
+
+    .ring-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      margin-top: 3px;
+    }
+
+    .prompt-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin: 0.85rem 0;
+    }
+
+    .prompt-list li {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .phrase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 1px solid var(--teal-600);
+      color: var(--teal-600);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       PART 3 — COLLABORATIVE DISCUSSION & MIND-MAP + AI PARTNER
+       ========================================================================== */
+    .scenario-banner {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .scenario-banner h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      margin-bottom: 0.35rem;
+    }
+
+    .scenario-banner p {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.4;
+    }
+
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mindmap-node {
+      background: var(--ivory-50);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .mindmap-node.decided {
+      border-color: var(--teal-600);
+      background: #f0fdfa;
+    }
+
+    .mindmap-node h4 {
+      color: var(--navy-900);
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mindmap-node input {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      margin-top: 0.4rem;
+    }
+
+    .partner-sim {
+      background: #ffffff;
+      border: 2px solid var(--navy-800);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .chat-log {
+      max-height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 0.85rem;
+      background: var(--ivory-50);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ivory-200);
+      margin: 0.85rem 0;
+    }
+
+    .bubble {
+      max-width: 82%;
+      padding: 0.7rem 0.95rem;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .bubble.partner {
+      align-self: flex-start;
+      background: var(--navy-900);
+      color: #ffffff;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble.student {
+      align-self: flex-end;
+      background: var(--teal-100);
+      color: var(--slate-900);
+      border: 1px solid #99f6e4;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble-meta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.8;
+      margin-bottom: 0.2rem;
+      text-transform: uppercase;
+    }
+
+    .phrase-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .phrase-col {
+      background: var(--ivory-50);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+    }
+
+    .phrase-col h5 {
+      color: var(--navy-900);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    .phrase-col ul {
+      padding-left: 1.1rem;
+      font-size: 0.86rem;
+      color: var(--slate-700);
+    }
+
+    .phrase-col li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* ==========================================================================
+       FULL MOCK EXAM & SUMMARY DASHBOARD
+       ========================================================================== */
+    .mock-stepper {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .mock-step {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.65rem;
+      border-radius: var(--radius-sm);
+      background: var(--ivory-100);
+      border: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .mock-step.current {
+      background: var(--teal-600);
+      color: #ffffff;
+      border-color: var(--teal-600);
+    }
+
+    .mock-step.done {
+      background: var(--teal-100);
+      color: var(--teal-600);
+      border-color: #99f6e4;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .stat-card {
+      background: var(--ivory-50);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .stat-lbl {
+      font-size: 0.84rem;
+      color: var(--slate-500);
+      margin-top: 0.2rem;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--navy-950);
+      color: #ffffff;
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--slate-500);
+      border-top: 1px solid var(--ivory-200);
+      background: var(--ivory-50);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER
+       ======================================================================== -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="crest" aria-hidden="true">B1</div>
+        <div class="brand-text">
+          <h1>Cambridge B1 Preliminary for Schools</h1>
+          <p>Interactive Speaking Exam Practice &amp; Simulator</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="progress-pill" title="Overall Speaking Practice Readiness">
+          <span id="progressText">0 / 15 Completed</span>
+          <div class="progress-bar-mini">
+            <div class="progress-bar-mini-fill" id="progressBarFill"></div>
+          </div>
+        </div>
+        <button class="btn-header active" id="toggleTipsBtn" type="button">
+          <span>&#9432;</span> Exam Tips
+        </button>
+        <button class="btn-header" id="openSummaryBtn" type="button">
+          <span>&#9745;</span> Readiness Report
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       EXAM TIPS & REMINDERS BANNER
+       ======================================================================== -->
+  <div class="tips-banner" id="tipsBanner" role="region" aria-label="Exam Tips and Reminders">
+    <div class="tips-inner">
+      <div class="tips-content">
+        <span class="tips-badge">Remember!</span>
+        <div>
+          <strong>Answer in complete sentences.</strong> Give <strong>reasons</strong> and <strong>examples</strong>.
+          In <strong>Part 3</strong>, listen to your partner, express your opinion and try to reach a decision together.
+        </div>
+      </div>
+      <button class="btn btn-sm btn-outline" id="closeTipsBtn" type="button" aria-label="Hide Exam Tips">Hide</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE
+       ======================================================================== -->
+  <main>
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="Exam Parts Navigation">
+      <button class="tab-btn active" data-tab="part1" type="button">
+        <span class="tab-label">Part 1 &bull; 2–3 Mins</span>
+        <span class="tab-title">Interview</span>
+        <span class="tab-sub">Personal information (8 questions)</span>
+      </button>
+      <button class="tab-btn" data-tab="part2" type="button">
+        <span class="tab-label">Part 2 &bull; ~1 Min</span>
+        <span class="tab-title">Describing a Photo</span>
+        <span class="tab-sub">Visual scenes &amp; 60s timer</span>
+      </button>
+      <button class="tab-btn" data-tab="part3" type="button">
+        <span class="tab-label">Part 3 &bull; 2–3 Mins</span>
+        <span class="tab-title">Discussion</span>
+        <span class="tab-sub">Free airline tickets + Partner AI</span>
+      </button>
+      <button class="tab-btn" data-tab="part4" type="button">
+        <span class="tab-label">Part 4 &bull; 3 Mins</span>
+        <span class="tab-title">General Conversation</span>
+        <span class="tab-sub">Travelling &amp; holidays (5 questions)</span>
+      </button>
+      <button class="tab-btn" data-tab="mock" type="button">
+        <span class="tab-label">Full Exam Mode</span>
+        <span class="tab-title">Mock Test Flow</span>
+        <span class="tab-sub">Sequential Parts 1 &rarr; 4</span>
+      </button>
+    </nav>
+
+    <!-- ======================================================================
+         PART 1: INTERVIEW (PERSONAL INFORMATION)
+         ====================================================================== -->
+    <section class="section-panel active" id="panel-part1">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Part 1 — Interview (Personal Information)</h2>
+            <p>The examiner asks general questions about your daily life, studies, past activities, and future plans.</p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Part 1 View Mode">
+            <button type="button" class="active" id="p1CardModeBtn">Flashcard View</button>
+            <button type="button" id="p1ListModeBtn">All 8 Questions</button>
+          </div>
+        </div>
+
+        <!-- Flashcard / Teleprompter View -->
+        <div id="p1CardView">
+          <div class="teleprompter">
+            <div class="q-counter" id="p1Counter">Question 1 of 8</div>
+            <div class="q-prompt" id="p1Prompt">What’s your name?</div>
+
+            <div class="q-actions">
+              <button type="button" class="btn btn-teal" id="p1SpeakBtn">&#128266; Read Question Aloud</button>
+              <button type="button" class="btn btn-outline" id="p1ToggleSampleBtn">&#128161; Sample B1 Answer &amp; Phrases</button>
+              <button type="button" class="btn btn-outline" id="p1PrevBtn">&larr; Previous</button>
+              <button type="button" class="btn btn-primary" id="p1NextBtn">Next Question &rarr;</button>
+            </div>
+
+            <div class="helper-drawer" id="p1SampleDrawer" style="display: none;">
+              <h4>Useful Starters &amp; Model B1 Response</h4>
+              <p id="p1PhrasesText" style="margin-bottom: 0.45rem; font-weight: 600;"></p>
+              <p id="p1ModelText" style="font-style: italic;"></p>
+            </div>
+
+            <!-- Recorder -->
+            <div class="recorder-box" id="p1RecorderContainer"></div>
+
+            <!-- Self-Assessment & Notes -->
+            <div class="checklist-row">
+              <label class="check-item">
+                <input type="checkbox" id="p1ChkComplete" /> Complete sentences
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="p1ChkReason" /> Gave reasons
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="p1ChkExample" /> Gave examples
+              </label>
+              <label class="check-item" style="margin-left: auto; color: var(--teal-600); font-weight: 700;">
+                <input type="checkbox" id="p1ChkDone" /> Mark Question Practiced
+              </label>
+            </div>
+
+            <textarea class="notes-area" id="p1Notes" placeholder="Jot down your key vocabulary, ideas, or personal examples for this question..."></textarea>
+          </div>
+        </div>
+
+        <!-- All Questions List View -->
+        <div id="p1ListView" style="display: none;"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PART 2: DESCRIBING A PHOTOGRAPH
+         ====================================================================== -->
+    <section class="section-panel" id="panel-part2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Part 2 — Describing a Photograph</h2>
+            <p>The examiner gives each candidate a different photo. <strong>Talk about it for about one minute.</strong></p>
+          </div>
+          <label class="check-item" style="color: var(--teal-600); font-weight: 700;">
+            <input type="checkbox" id="p2ChkDone" /> Mark Part 2 Practiced
+          </label>
+        </div>
+
+        <div class="photo-selector" role="group" aria-label="Choose Photograph Scene">
+          <button type="button" class="btn btn-primary btn-sm photo-choice active" data-photo="restaurant">
+            Photo 1: Restaurant Meal (Exam Focus)
+          </button>
+          <button type="button" class="btn btn-outline btn-sm photo-choice" data-photo="library">
+            Photo 2: School Study Group
+          </button>
+          <button type="button" class="btn btn-outline btn-sm photo-choice" data-photo="park">
+            Photo 3: Outdoor Park Picnic
+          </button>
+        </div>
+
+        <div class="part2-grid">
+          <!-- Left: Illustrated Photograph + Helper Drawer -->
+          <div>
+            <div class="photo-frame" id="photoFrame">
+              <!-- Injected SVG illustration -->
+            </div>
+
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+              <button type="button" class="btn btn-outline btn-sm" id="togglePhotoHelperBtn">
+                &#128214; Photo Description Helper
+              </button>
+              <span style="font-size: 0.82rem; color: var(--slate-500);">
+                Tip: Describe people, clothes, actions, objects, and background.
+              </span>
+            </div>
+
+            <div class="helper-drawer" id="photoHelperDrawer" style="display: none;">
+              <h4>Spatial &amp; Descriptive Phrases</h4>
+              <div class="phrase-chips">
+                <span class="chip">In this photograph, I can see...</span>
+                <span class="chip">In the foreground...</span>
+                <span class="chip">In the background...</span>
+                <span class="chip">On the left / right...</span>
+                <span class="chip">It looks like they are...</span>
+                <span class="chip">On the table I can see...</span>
+                <span class="chip">They seem to be enjoying...</span>
+                <span class="chip">The atmosphere looks...</span>
+              </div>
+            </div>
+
+            <!-- Voice Recorder for 1-minute monologue -->
+            <div class="recorder-box" id="p2RecorderContainer"></div>
+          </div>
+
+          <!-- Right: 1-Minute Countdown Timer + Guiding Prompts -->
+          <div>
+            <div class="timer-card">
+              <div class="ring-wrapper">
+                <svg viewBox="0 0 136 136">
+                  <circle class="ring-bg" cx="68" cy="68" r="58"></circle>
+                  <circle class="ring-progress" id="p2Ring" cx="68" cy="68" r="58"></circle>
+                </svg>
+                <div class="ring-text">
+                  <span class="ring-seconds" id="p2Seconds">60s</span>
+                  <span class="ring-label">Target Time</span>
+                </div>
+              </div>
+              <div style="display: flex; gap: 0.5rem; justify-content: center;">
+                <button type="button" class="btn btn-teal btn-sm" id="p2StartTimerBtn">&#9654; Start 1-Min Timer</button>
+                <button type="button" class="btn btn-outline btn-sm" id="p2ResetTimerBtn">&#8634; Reset</button>
+              </div>
+              <p id="p2TimerStatus" style="font-size: 0.82rem; color: var(--slate-500); margin-top: 0.5rem;">
+                Speak continuously until the chime rings at 0s.
+              </p>
+            </div>
+
+            <h4 style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--navy-900);">
+              Examiner Guiding Prompts
+            </h4>
+            <ul class="prompt-list" id="p2PromptsList">
+              <li>
+                <span>Please tell us what you can see in the photograph.</span>
+                <button type="button" class="btn btn-sm btn-outline speak-inline" data-text="Please tell us what you can see in the photograph.">&#128266;</button>
+              </li>
+              <li>
+                <span>Talk about the people in the photograph.</span>
+                <button type="button" class="btn btn-sm btn-outline speak-inline" data-text="Talk about the people in the photograph.">&#128266;</button>
+              </li>
+              <li>
+                <span>What job / activity are they doing?</span>
+                <button type="button" class="btn btn-sm btn-outline speak-inline" data-text="What job or activity are they doing?">&#128266;</button>
+              </li>
+              <li>
+                <span>What can you see in the background?</span>
+                <button type="button" class="btn btn-sm btn-outline speak-inline" data-text="What can you see in the background?">&#128266;</button>
+              </li>
+              <li id="p2RestaurantPrompt">
+                <span><strong>What are the people eating?</strong> (restaurant photo)</span>
+                <button type="button" class="btn btn-sm btn-outline speak-inline" data-text="What are the people eating?">&#128266;</button>
+              </li>
+            </ul>
+
+            <textarea class="notes-area" id="p2Notes" placeholder="Notes for your 1-minute photo description (vocabulary, adjectives, food items)..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PART 3: COLLABORATIVE DISCUSSION
+         ====================================================================== -->
+    <section class="section-panel" id="panel-part3">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Part 3 — Collaborative Discussion</h2>
+            <p>Discuss the situation with your partner for 2–3 minutes and reach a decision together.</p>
+          </div>
+          <label class="check-item" style="color: var(--teal-600); font-weight: 700;">
+            <input type="checkbox" id="p3ChkDone" /> Mark Part 3 Practiced
+          </label>
+        </div>
+
+        <div class="scenario-banner">
+          <h3>Examiner Scenario Prompt</h3>
+          <p>“You have just received free airline tickets. Decide together where to go, where to stay, what to do and which places to visit.”</p>
+          <div style="margin-top: 0.75rem;">
+            <button type="button" class="btn btn-sm btn-teal speak-inline" data-text="You have just received free airline tickets. Decide together where to go, where to stay, what to do and which places to visit.">
+              &#128266; Listen to Examiner Instructions
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Decision Mind-Map Nodes -->
+        <h4 style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--navy-900); margin-bottom: 0.65rem;">
+          Interactive Decision Board — Free Airline Tickets
+        </h4>
+        <div class="mindmap-grid">
+          <div class="mindmap-node" id="node-go">
+            <h4>1. Where to go <span>&#9992;</span></h4>
+            <p style="font-size: 0.82rem; color: var(--slate-500);">Ask: <em>“Where would you like to go?”</em></p>
+            <input type="text" id="decGo" placeholder="e.g., Barcelona or London..." />
+          </div>
+          <div class="mindmap-node" id="node-stay">
+            <h4>2. Where to stay <span>&#127976;</span></h4>
+            <p style="font-size: 0.82rem; color: var(--slate-500);">Ask: <em>“Where could we stay during the trip?”</em></p>
+            <input type="text" id="decStay" placeholder="e.g., Youth hostel or beach hotel..." />
+          </div>
+          <div class="mindmap-node" id="node-do">
+            <h4>3. What to do <span>&#127940;</span></h4>
+            <p style="font-size: 0.82rem; color: var(--slate-500);">Ask: <em>“What activities could we do there?”</em></p>
+            <input type="text" id="decDo" placeholder="e.g., Try local food, boat tour..." />
+          </div>
+          <div class="mindmap-node" id="node-visit">
+            <h4>4. Which places to visit <span>&#128506;</span></h4>
+            <p style="font-size: 0.82rem; color: var(--slate-500);">Ask: <em>“Which places should we visit?”</em></p>
+            <input type="text" id="decVisit" placeholder="e.g., Famous museum, old town..." />
+          </div>
+        </div>
+
+        <!-- Useful Questions to Ask Your Partner -->
+        <div class="helper-drawer" style="margin-bottom: 1.25rem;">
+          <h4>Useful Questions to Ask Your Partner (Click to Hear Pronunciation)</h4>
+          <div class="phrase-chips">
+            <button type="button" class="chip speak-inline" style="cursor:pointer;" data-text="Where would you like to go?">&#128266; Where would you like to go?</button>
+            <button type="button" class="chip speak-inline" style="cursor:pointer;" data-text="Where could we stay during the trip?">&#128266; Where could we stay during the trip?</button>
+            <button type="button" class="chip speak-inline" style="cursor:pointer;" data-text="What activities could we do there?">&#128266; What activities could we do there?</button>
+            <button type="button" class="chip speak-inline" style="cursor:pointer;" data-text="Which places should we visit?">&#128266; Which places should we visit?</button>
+            <button type="button" class="chip speak-inline" style="cursor:pointer;" data-text="What do you think? Do you agree?">&#128266; What do you think? Do you agree?</button>
+          </div>
+        </div>
+
+        <!-- Simulated Exam Partner Practice Mode -->
+        <div class="partner-sim">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+            <div>
+              <h3 style="font-size: 1.1rem; color: var(--navy-900);">&#129309; Simulated Partner Practice Mode</h3>
+              <p style="font-size: 0.85rem; color: var(--slate-500);">
+                Practice turn-taking with “Alex”, a virtual B1 candidate. Speak your response out loud (or type a quick summary) and advance the dialogue.
+              </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+              <span id="p3TimerBadge" style="font-weight: 700; font-size: 0.9rem; color: var(--navy-900); background: var(--ivory-100); padding: 0.4rem 0.75rem; border-radius: 6px; border: 1px solid var(--border-color);">
+                02:30
+              </span>
+              <button type="button" class="btn btn-sm btn-teal" id="p3TimerBtn">&#9654; Start 2:30 Timer</button>
+              <button type="button" class="btn btn-sm btn-outline" id="p3ResetPartnerBtn">&#8634; Restart Chat</button>
+            </div>
+          </div>
+
+          <div class="chat-log" id="partnerChatLog" aria-live="polite"></div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            <input type="text" id="studentTurnInput" class="notes-area" style="min-height: 44px; margin-top: 0; flex: 1;" placeholder="Optional: Type what you said to Alex (or just speak aloud & click Next Turn)..." />
+            <button type="button" class="btn btn-primary" id="nextPartnerTurnBtn">Speak &amp; Next Partner Turn &rarr;</button>
+          </div>
+
+          <!-- Recorder for Part 3 -->
+          <div class="recorder-box" id="p3RecorderContainer"></div>
+        </div>
+
+        <!-- Functional Phrase Bank -->
+        <div class="phrase-columns">
+          <div class="phrase-col">
+            <h5>Asking for Opinions</h5>
+            <ul>
+              <li>Where would you like to go?</li>
+              <li>What do you think about going to...?</li>
+              <li>Do you agree with that idea?</li>
+              <li>Which option sounds better to you?</li>
+            </ul>
+          </div>
+          <div class="phrase-col">
+            <h5>Agreeing &amp; Disagreeing Politely</h5>
+            <ul>
+              <li>That’s a great idea because...</li>
+              <li>I completely agree with you.</li>
+              <li>I see your point, but maybe...</li>
+              <li>On the other hand, staying in a... might be cheaper.</li>
+            </ul>
+          </div>
+          <div class="phrase-col">
+            <h5>Reaching a Decision</h5>
+            <ul>
+              <li>So, shall we decide on...?</li>
+              <li>Let’s go with... then!</li>
+              <li>We both agree that... is the best choice.</li>
+              <li>That sounds like a fantastic trip.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PART 4: GENERAL CONVERSATION (TRAVELLING AND HOLIDAYS)
+         ====================================================================== -->
+    <section class="section-panel" id="panel-part4">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Part 4 — General Conversation</h2>
+            <p>Topic: <strong>Travelling and holidays</strong>. Express your opinions clearly with reasons and examples.</p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Part 4 View Mode">
+            <button type="button" class="active" id="p4CardModeBtn">Flashcard View</button>
+            <button type="button" id="p4ListModeBtn">All 5 Questions</button>
+          </div>
+        </div>
+
+        <div id="p4CardView">
+          <div class="teleprompter">
+            <div class="q-counter" id="p4Counter">Topic Question 1 of 5 &bull; Travelling and Holidays</div>
+            <div class="q-prompt" id="p4Prompt">What do you do during holidays? Why?</div>
+
+            <div class="q-actions">
+              <button type="button" class="btn btn-teal" id="p4SpeakBtn">&#128266; Read Question Aloud</button>
+              <button type="button" class="btn btn-outline" id="p4ToggleExtendBtn">&#10024; Extend Your Answer Tips</button>
+              <button type="button" class="btn btn-outline" id="p4PrevBtn">&larr; Previous</button>
+              <button type="button" class="btn btn-primary" id="p4NextBtn">Next Question &rarr;</button>
+            </div>
+
+            <div class="helper-drawer" id="p4ExtendDrawer" style="display: none;">
+              <h4>How to Extend Your B1 Answer</h4>
+              <p id="p4ExtendText" style="margin-bottom: 0.45rem;"></p>
+              <p id="p4ModelText" style="font-style: italic;"></p>
+            </div>
+
+            <!-- Recorder -->
+            <div class="recorder-box" id="p4RecorderContainer"></div>
+
+            <div class="checklist-row">
+              <label class="check-item">
+                <input type="checkbox" id="p4ChkComplete" /> Complete sentences
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="p4ChkReason" /> Used <em>because / since</em>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="p4ChkExample" /> Added a personal example
+              </label>
+              <label class="check-item" style="margin-left: auto; color: var(--teal-600); font-weight: 700;">
+                <input type="checkbox" id="p4ChkDone" /> Mark Question Practiced
+              </label>
+            </div>
+
+            <textarea class="notes-area" id="p4Notes" placeholder="Write key ideas, linking words (However, For instance, In my opinion), or examples..."></textarea>
+          </div>
+        </div>
+
+        <div id="p4ListView" style="display: none;"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FULL MOCK EXAM MODE & READINESS SUMMARY
+         ====================================================================== -->
+    <section class="section-panel" id="panel-mock">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Full Mock Speaking Exam Mode</h2>
+            <p>Experience a realistic sequential run-through of Parts 1, 2, 3, and 4.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="restartMockBtn">&#8634; Restart Mock Exam</button>
+        </div>
+
+        <div class="mock-stepper" id="mockStepper">
+          <div class="mock-step current" data-step="0">Part 1: Interview</div>
+          <div class="mock-step" data-step="1">Part 2: Photo (1m)</div>
+          <div class="mock-step" data-step="2">Part 3: Discussion</div>
+          <div class="mock-step" data-step="3">Part 4: Conversation</div>
+          <div class="mock-step" data-step="4">Exam Complete</div>
+        </div>
+
+        <div id="mockStageContent" class="teleprompter">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Readiness Summary Card -->
+      <div class="card" id="summaryCard">
+        <div class="card-header">
+          <div>
+            <h2>Your Speaking Readiness Summary</h2>
+            <p>Progress is automatically saved in your browser.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="resetAllProgressBtn">Reset All Saved Data</button>
+        </div>
+
+        <div class="summary-grid" id="summaryStatsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Cambridge B1 Preliminary for Schools &bull; Speaking Exam Practice Simulator &bull; Works completely offline in a single file.
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==========================================================================
+       APPLICATION LOGIC (VANILLA JAVASCRIPT)
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. EXAM DATA (EXACT QUESTIONS & PROMPTS FROM DOCUMENT)
+         ---------------------------------------------------------------------- */
+      const PART1_QUESTIONS = [
+        {
+          id: 'p1_1',
+          question: 'What’s your name?',
+          starters: 'My name is... / Everyone calls me...',
+          model: '“My name is Elena Novak, and you can just call me Elena.”'
+        },
+        {
+          id: 'p1_2',
+          question: 'Where do you live / come from?',
+          starters: 'I come from... / I live in a town/city called... which is located in...',
+          model: '“I come from Brno, which is the second-largest city in the Czech Republic. I live in a quiet neighbourhood near a big park.”'
+        },
+        {
+          id: 'p1_3',
+          question: 'Do you work or are you a student?',
+          starters: 'I’m a full-time student at... / I go to secondary school in...',
+          model: '“I’m a student at a secondary school in my town, so I spend most of my weekdays studying.”'
+        },
+        {
+          id: 'p1_4',
+          question: 'What do you do / study?',
+          starters: 'I study subjects like... / My favourite subject is... because...',
+          model: '“I study regular school subjects such as maths, history, and biology, and my favourite subject is English because I love learning languages.”'
+        },
+        {
+          id: 'p1_5',
+          question: 'How do you get to school every day?',
+          starters: 'I usually go to school by... / It takes me about... minutes because...',
+          model: '“I usually get to school by bus because it’s quite far from my house. The journey takes about twenty minutes, so I often listen to music on the way.”'
+        },
+        {
+          id: 'p1_6',
+          question: 'What did you do yesterday evening / last weekend?',
+          starters: 'Yesterday evening, I... / Last weekend, I went to... with... and we...',
+          model: '“Last weekend, I went to the cinema with two of my best friends to see an adventure film. After that, we had pizza together and talked about school.”'
+        },
+        {
+          id: 'p1_7',
+          question: 'Do you think English will be useful for you in the future? Why / Why not?',
+          starters: 'Yes, definitely, because... / I believe English will help me to... For example...',
+          model: '“Yes, I definitely think English will be very useful for me in the future because I would like to study abroad and travel to different countries. It will also help me find a good international job.”'
+        },
+        {
+          id: 'p1_8',
+          question: 'Tell us about the people you live with.',
+          starters: 'I live with my... / There are... people in my family. My... is very...',
+          model: '“I live with my parents and my younger brother, Lukas. We get on really well, and in the evenings we usually eat dinner together and talk about our day.”'
+        }
+      ];
+
+      const PART4_QUESTIONS = [
+        {
+          id: 'p4_1',
+          question: 'What do you do during holidays? Why?',
+          extend: 'Use frequency adverbs (usually, often) + give a clear reason with "because" + add a specific example.',
+          model: '“During the summer holidays, I usually visit my grandparents in the countryside and go swimming at a nearby lake. I enjoy this because it helps me relax after a busy school year and spend quality time outdoors.”'
+        },
+        {
+          id: 'p4_2',
+          question: 'Do you prefer to travel alone or with other people? Why?',
+          extend: 'State your preference clearly, compare both options briefly, and give a personal example.',
+          model: '“I definitely prefer travelling with other people, especially my family or close friends, because it’s much more fun to share new experiences. For instance, when we visit a new city, we can take photos together and laugh if we get lost.”'
+        },
+        {
+          id: 'p4_3',
+          question: 'Is it important to travel to other countries? Why / Why not?',
+          extend: 'Give two strong reasons (e.g., learning about cultures, practising languages) using linking words like "Firstly" and "In addition".',
+          model: '“Yes, I think it is very important to travel to other countries because it teaches you about different cultures and traditions. In addition, it gives you a great chance to practise foreign languages in real situations.”'
+        },
+        {
+          id: 'p4_4',
+          question: 'Is it useful to travel to new places every year? Why / Why not?',
+          extend: 'Explain how new experiences broaden your mind, or offer a balanced view ("On the other hand...").',
+          model: '“In my opinion, visiting new places every year is really useful because you always discover something exciting and never get bored. Even a short weekend trip to a nearby town can give you fresh energy.”'
+        },
+        {
+          id: 'p4_5',
+          question: 'Do you think people spend too much time working or studying these days? Why / Why not?',
+          extend: 'Give a balanced opinion with "In my view..." and mention health, hobbies, or family time.',
+          model: '“Yes, I think many people spend too much time working or studying nowadays because life has become very competitive. As a result, they often feel stressed and don’t have enough free time for hobbies or relaxing with their families.”'
+        }
+      ];
+
+      const PHOTO_SCENES = {
+        restaurant: {
+          title: 'Photo 1: Friends & Family Eating in a Restaurant',
+          isRestaurant: true,
+          svg: `
+            <svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of three people eating pasta, salad, and pizza together at a cozy restaurant table with a waiter in the background">
+              <!-- Warm Restaurant Wall & Window -->
+              <rect width="640" height="380" fill="#f5ebe0"/>
+              <rect x="0" y="250" width="640" height="130" fill="#d5bdaf"/>
+              <!-- Background Window with City Evening View -->
+              <rect x="40" y="32" width="170" height="145" rx="8" fill="#1d3557" stroke="#7f5539" stroke-width="6"/>
+              <circle cx="175" cy="65" r="14" fill="#fef08a" opacity="0.85"/>
+              <rect x="55" y="110" width="32" height="62" fill="#2b4c7e"/>
+              <rect x="96" y="92" width="40" height="80" fill="#3d5a80"/>
+              <rect x="145" y="120" width="50" height="52" fill="#2b4c7e"/>
+              <line x1="125" y1="32" x2="125" y2="177" stroke="#7f5539" stroke-width="4"/>
+              <line x1="40" y1="104" x2="210" y2="104" stroke="#7f5539" stroke-width="4"/>
+
+              <!-- Framed Art & Shelf in Background -->
+              <rect x="445" y="42" width="145" height="95" rx="6" fill="#ffffff" stroke="#9c6644" stroke-width="5"/>
+              <circle cx="490" cy="88" r="22" fill="#e07a5f" opacity="0.8"/>
+              <circle cx="535" cy="92" r="26" fill="#81b29a" opacity="0.8"/>
+
+              <!-- Background Waiter carrying a tray -->
+              <g transform="translate(275, 78)">
+                <circle cx="28" cy="24" r="17" fill="#f4c095"/>
+                <path d="M12 20 Q28 4 44 20" fill="#2b2d42"/>
+                <rect x="10" y="43" width="36" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+                <polygon points="28,45 23,51 33,51" fill="#112240"/>
+                <rect x="10" y="82" width="36" height="45" fill="#1d3557"/>
+                <!-- Tray -->
+                <ellipse cx="62" cy="58" rx="28" ry="6" fill="#64748b"/>
+                <rect x="52" y="42" width="8" height="15" fill="#38bdf8" opacity="0.7"/>
+                <rect x="65" y="40" width="9" height="17" fill="#fb923c" opacity="0.8"/>
+              </g>
+
+              <!-- Hanging Warm Pendant Lamp -->
+              <line x1="320" y1="0" x2="320" y2="48" stroke="#334155" stroke-width="3"/>
+              <path d="M285 72 Q320 38 355 72 Z" fill="#e07a5f"/>
+              <ellipse cx="320" cy="73" rx="35" ry="6" fill="#fef08a"/>
+
+              <!-- Person Left (Teen Girl in Teal Sweater) -->
+              <g transform="translate(105, 128)">
+                <circle cx="52" cy="42" r="28" fill="#f1c29b"/>
+                <path d="M22 42 Q22 8 52 10 Q82 8 82 42 L86 78 L18 78 Z" fill="#4a2c2a"/>
+                <circle cx="52" cy="44" r="24" fill="#f1c29b"/>
+                <circle cx="44" cy="42" r="3" fill="#1e293b"/>
+                <circle cx="60" cy="42" r="3" fill="#1e293b"/>
+                <path d="M44 53 Q52 61 60 53" stroke="#9f1239" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <rect x="16" y="72" width="72" height="90" rx="22" fill="#0d7a6d"/>
+              </g>
+
+              <!-- Person Right (Teen Boy in Striped Shirt) -->
+              <g transform="translate(425, 122)">
+                <circle cx="52" cy="42" r="26" fill="#e0ac84"/>
+                <path d="M26 36 Q32 10 56 12 Q78 14 78 38 Q65 26 26 36 Z" fill="#1e293b"/>
+                <circle cx="44" cy="43" r="3" fill="#1e293b"/>
+                <circle cx="60" cy="43" r="3" fill="#1e293b"/>
+                <path d="M45 54 Q52 60 59 54" stroke="#7f1d1d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <rect x="14" y="72" width="76" height="95" rx="22" fill="#2b4c7e"/>
+                <line x1="16" y1="95" x2="88" y2="95" stroke="#ffffff" stroke-width="4" opacity="0.6"/>
+                <line x1="16" y1="115" x2="88" y2="115" stroke="#ffffff" stroke-width="4" opacity="0.6"/>
+              </g>
+
+              <!-- Restaurant Table & White Tablecloth -->
+              <ellipse cx="320" cy="295" rx="255" ry="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+              <path d="M65 295 Q320 375 575 295 L575 380 L65 380 Z" fill="#f1f5f9"/>
+
+              <!-- Food Items on Table: Pizza, Pasta Bowl, Salad, Juice Glasses -->
+              <!-- Shared Pizza in Center -->
+              <ellipse cx="320" cy="272" rx="54" ry="24" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+              <ellipse cx="320" cy="272" rx="45" ry="18" fill="#fef08a"/>
+              <circle cx="305" cy="268" r="5" fill="#dc2626"/>
+              <circle cx="332" cy="274" r="5" fill="#dc2626"/>
+              <circle cx="318" cy="278" r="4" fill="#16a34a"/>
+              <circle cx="338" cy="266" r="4" fill="#16a34a"/>
+
+              <!-- Left Plate: Spaghetti Pasta -->
+              <ellipse cx="205" cy="292" rx="42" ry="18" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+              <path d="M182 290 Q205 275 228 290 Q205 302 182 290 Z" fill="#facc15"/>
+              <circle cx="205" cy="288" r="8" fill="#dc2626"/>
+
+              <!-- Right Plate: Fresh Salad & Bread -->
+              <ellipse cx="435" cy="292" rx="42" ry="18" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+              <circle cx="425" cy="290" r="10" fill="#22c55e"/>
+              <circle cx="442" cy="291" r="9" fill="#4ade80"/>
+              <circle cx="434" cy="286" r="5" fill="#ef4444"/>
+
+              <!-- Glasses of Orange Juice & Water -->
+              <rect x="258" y="242" width="14" height="24" rx="3" fill="#fb923c" opacity="0.85"/>
+              <rect x="372" y="244" width="14" height="24" rx="3" fill="#38bdf8" opacity="0.7"/>
+            </svg>
+          `
+        },
+        library: {
+          title: 'Photo 2: Teenagers Studying Together in a School Library',
+          isRestaurant: false,
+          svg: `
+            <svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of two students studying with laptops and books in a bright school library">
+              <rect width="640" height="380" fill="#eef2f6"/>
+              <!-- Bookshelves in Background -->
+              <rect x="35" y="30" width="210" height="190" rx="6" fill="#7f5539"/>
+              <rect x="48" y="45" width="184" height="45" fill="#ede0d4"/>
+              <rect x="48" y="105" width="184" height="45" fill="#ede0d4"/>
+              <rect x="48" y="165" width="184" height="45" fill="#ede0d4"/>
+              <!-- Colorful Books -->
+              <rect x="55" y="52" width="14" height="38" fill="#1d3557"/>
+              <rect x="72" y="56" width="12" height="34" fill="#0d7a6d"/>
+              <rect x="87" y="50" width="16" height="40" fill="#e07a5f"/>
+              <rect x="115" y="112" width="15" height="38" fill="#2b4c7e"/>
+              <rect x="133" y="115" width="14" height="35" fill="#d97706"/>
+              <rect x="150" y="110" width="12" height="40" fill="#0d7a6d"/>
+
+              <!-- Large Library Window -->
+              <rect x="390" y="30" width="210" height="160" rx="8" fill="#bae6fd" stroke="#94a3b8" stroke-width="5"/>
+              <circle cx="550" cy="68" r="18" fill="#fef08a"/>
+              <path d="M390 155 Q450 120 510 155 T600 145 L600 190 L390 190 Z" fill="#86efac"/>
+
+              <!-- Student 1 (Left) -->
+              <g transform="translate(150, 120)">
+                <circle cx="55" cy="42" r="26" fill="#f1c29b"/>
+                <path d="M28 38 Q35 10 58 12 Q82 14 82 38 Z" fill="#3b2f2f"/>
+                <circle cx="47" cy="43" r="3" fill="#1e293b"/>
+                <circle cx="63" cy="43" r="3" fill="#1e293b"/>
+                <path d="M48 54 Q55 60 62 54" stroke="#7f1d1d" stroke-width="2.5" fill="none"/>
+                <rect x="18" y="72" width="74" height="92" rx="20" fill="#e07a5f"/>
+              </g>
+
+              <!-- Student 2 (Right) -->
+              <g transform="translate(365, 120)">
+                <circle cx="55" cy="42" r="26" fill="#d4a373"/>
+                <path d="M26 42 Q26 10 55 10 Q84 10 84 42 L86 74 L24 74 Z" fill="#1e293b"/>
+                <circle cx="55" cy="44" r="23" fill="#d4a373"/>
+                <circle cx="47" cy="43" r="3" fill="#1e293b"/>
+                <circle cx="63" cy="43" r="3" fill="#1e293b"/>
+                <path d="M48 54 Q55 60 62 54" stroke="#7f1d1d" stroke-width="2.5" fill="none"/>
+                <rect x="18" y="72" width="74" height="92" rx="20" fill="#1d3557"/>
+              </g>
+
+              <!-- Wooden Study Table -->
+              <rect x="70" y="265" width="500" height="24" rx="6" fill="#b08968"/>
+              <rect x="95" y="289" width="450" height="91" fill="#9c6644"/>
+
+              <!-- Open Laptop & Notebooks -->
+              <polygon points="215,265 295,265 282,212 202,212" fill="#475569"/>
+              <rect x="200" y="262" width="110" height="6" rx="2" fill="#94a3b8"/>
+              <rect x="335" y="250" width="70" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="342" y="238" width="62" height="12" rx="2" fill="#0d7a6d"/>
+            </svg>
+          `
+        },
+        park: {
+          title: 'Photo 3: Friends Having a Picnic in a Sunny Park',
+          isRestaurant: false,
+          svg: `
+            <svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of two friends sitting on a picnic blanket in a sunny park with trees and sandwiches">
+              <!-- Sky & Grass -->
+              <rect width="640" height="215" fill="#e0f2fe"/>
+              <rect x="0" y="205" width="640" height="175" fill="#86efac"/>
+              <circle cx="545" cy="65" r="28" fill="#fde047"/>
+
+              <!-- Background Trees & Path -->
+              <path d="M0 245 Q320 215 640 255 L640 275 Q320 235 0 265 Z" fill="#fef3c7"/>
+              <rect x="95" y="135" width="18" height="75" fill="#7f5539"/>
+              <circle cx="104" cy="115" r="44" fill="#22c55e"/>
+              <rect x="465" y="145" width="16" height="65" fill="#7f5539"/>
+              <circle cx="473" cy="125" r="38" fill="#16a34a"/>
+
+              <!-- Picnic Blanket -->
+              <polygon points="150,345 490,345 445,275 195,275" fill="#ef4444"/>
+              <polygon points="195,335 445,335 415,285 225,285" fill="#ffffff" opacity="0.75"/>
+
+              <!-- Person 1 (Holding an Apple) -->
+              <g transform="translate(185, 145)">
+                <circle cx="48" cy="38" r="24" fill="#f1c29b"/>
+                <path d="M24 34 Q32 8 52 10 Q72 12 72 34 Z" fill="#92400e"/>
+                <circle cx="41" cy="39" r="3" fill="#1e293b"/>
+                <circle cx="55" cy="39" r="3" fill="#1e293b"/>
+                <path d="M41 49 Q48 55 55 49" stroke="#7f1d1d" stroke-width="2.5" fill="none"/>
+                <rect x="16" y="65" width="64" height="78" rx="18" fill="#0284c7"/>
+              </g>
+
+              <!-- Person 2 (Holding a Guitar / Backpack) -->
+              <g transform="translate(355, 145)">
+                <circle cx="48" cy="38" r="24" fill="#e0ac84"/>
+                <path d="M22 38 Q22 8 48 8 Q74 8 74 38 L76 68 L20 68 Z" fill="#1e293b"/>
+                <circle cx="48" cy="40" r="21" fill="#e0ac84"/>
+                <circle cx="41" cy="39" r="3" fill="#1e293b"/>
+                <circle cx="55" cy="39" r="3" fill="#1e293b"/>
+                <path d="M41 49 Q48 55 55 49" stroke="#7f1d1d" stroke-width="2.5" fill="none"/>
+                <rect x="16" y="65" width="64" height="78" rx="18" fill="#f59e0b"/>
+              </g>
+
+              <!-- Picnic Basket & Sandwiches -->
+              <rect x="285" y="282" width="68" height="34" rx="6" fill="#b45309"/>
+              <path d="M292 282 Q319 255 346 282" stroke="#78350f" stroke-width="4" fill="none"/>
+              <ellipse cx="255" cy="316" rx="22" ry="9" fill="#ffffff"/>
+              <polygon points="243,315 267,315 255,305" fill="#fde047"/>
+            </svg>
+          `
+        }
+      };
+
+      const PARTNER_TURNS = [
+        {
+          speaker: 'Alex (Exam Partner)',
+          text: 'Hi! We have just received free airline tickets! That’s so exciting. Where would you like to go, and why?'
+        },
+        {
+          speaker: 'Alex (Exam Partner)',
+          text: 'That sounds like a fantastic destination! I would love to go somewhere sunny with great food and culture. Where could we stay during the trip?'
+        },
+        {
+          speaker: 'Alex (Exam Partner)',
+          text: 'Good idea! Staying somewhere close to the centre would save us time. What activities could we do there during the day?'
+        },
+        {
+          speaker: 'Alex (Exam Partner)',
+          text: 'I really like that idea! Which places should we visit first so we don’t miss anything important?'
+        },
+        {
+          speaker: 'Alex (Exam Partner)',
+          text: 'So, let’s make our final decision together: we know where we’re going, where to stay, and what to visit. What do you think? Do you agree?'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. STATE MANAGEMENT (PERSISTED IN LOCALSTORAGE)
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = 'cambridge_b1_speaking_v1';
+
+      const defaultState = {
+        activeTab: 'part1',
+        tipsVisible: true,
+        p1Index: 0,
+        p4Index: 0,
+        currentPhoto: 'restaurant',
+        completed: {}, // e.g., { p1_1: true, p2: true, p3: true, p4_1: true }
+        checklists: {}, // e.g., { p1_1: { complete: true, reason: false, example: false } }
+        notes: {},
+        decisions: { go: '', stay: '', do: '', visit: '' },
+        partnerTurnIdx: 0,
+        partnerHistory: [PARTNER_TURNS[0]]
+      };
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+        updateProgressUI();
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      /* ----------------------------------------------------------------------
+         3. SPEECH SYNTHESIS (EXAMINER VOICE) & WEB AUDIO CHIME
+         ---------------------------------------------------------------------- */
+      function speakText(text) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Text-to-Speech is not supported in this browser.');
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-GB';
+          utter.rate = 0.94;
+          utter.pitch = 1.0;
+          const voices = window.speechSynthesis.getVoices();
+          const ukVoice = voices.find(v => v.lang && v.lang.includes('en-GB')) ||
+                          voices.find(v => v.lang && v.lang.startsWith('en'));
+          if (ukVoice) utter.voice = ukVoice;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          showToast('Could not play audio prompt.');
+        }
+      }
+
+      function playGentleChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18); // A5
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.82);
+        } catch (e) {
+          // Fallback silent if audio context blocked
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         4. REUSABLE VOICE RECORDER WIDGET (MEDIARECORDER API + FALLBACK)
+         ---------------------------------------------------------------------- */
+      const activeRecorders = {};
+
+      function mountRecorder(containerId, slotKey) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        container.innerHTML = `
+          <div class="recorder-controls">
+            <button type="button" class="btn btn-sm btn-outline rec-start-btn">&#127908; Record Answer</button>
+            <button type="button" class="btn btn-sm btn-danger rec-stop-btn" style="display:none;">&#9632; Stop Recording</button>
+            <span class="rec-indicator" style="display:none;"><span class="rec-dot"></span> Recording...</span>
+            <button type="button" class="btn btn-sm btn-outline rec-clear-btn" style="display:none;">Delete Audio</button>
+          </div>
+          <div class="rec-audio-slot"></div>
+          <div class="mic-fallback-note">Record your voice to check fluency, pronunciation, and sentence completeness.</div>
+        `;
+
+        const startBtn = container.querySelector('.rec-start-btn');
+        const stopBtn = container.querySelector('.rec-stop-btn');
+        const indicator = container.querySelector('.rec-indicator');
+        const clearBtn = container.querySelector('.rec-clear-btn');
+        const audioSlot = container.querySelector('.rec-audio-slot');
+        const note = container.querySelector('.mic-fallback-note');
+
+        if (activeRecorders[slotKey] && activeRecorders[slotKey].url) {
+          audioSlot.innerHTML = `<audio controls src="${activeRecorders[slotKey].url}"></audio>`;
+          clearBtn.style.display = 'inline-flex';
+        }
+
+        startBtn.addEventListener('click', async () => {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            note.textContent = 'Microphone recording is unavailable in this browser. You can still use the timers and notes!';
+            note.style.color = '#be123c';
+            return;
+          }
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const mediaRecorder = new MediaRecorder(stream);
+            const chunks = [];
+
+            mediaRecorder.ondataavailable = (e) => {
+              if (e.data && e.data.size > 0) chunks.push(e.data);
+            };
+
+            mediaRecorder.onstop = () => {
+              stream.getTracks().forEach(t => t.stop());
+              const blob = new Blob(chunks, { type: 'audio/webm' });
+              const url = URL.createObjectURL(blob);
+              activeRecorders[slotKey] = { url };
+              audioSlot.innerHTML = `<audio controls src="${url}"></audio>`;
+              clearBtn.style.display = 'inline-flex';
+              startBtn.style.display = 'inline-flex';
+              stopBtn.style.display = 'none';
+              indicator.style.display = 'none';
+              showToast('Recording saved! Press play to review your answer.');
+            };
+
+            mediaRecorder.start();
+            activeRecorders[slotKey] = { recorder: mediaRecorder };
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'inline-flex';
+            indicator.style.display = 'inline-flex';
+          } catch (err) {
+            note.textContent = 'Microphone access was blocked or not found. Use the timer and notes to practice speaking aloud!';
+            note.style.color = '#b45309';
+          }
+        });
+
+        stopBtn.addEventListener('click', () => {
+          const entry = activeRecorders[slotKey];
+          if (entry && entry.recorder && entry.recorder.state !== 'inactive') {
+            entry.recorder.stop();
+          }
+        });
+
+        clearBtn.addEventListener('click', () => {
+          if (activeRecorders[slotKey] && activeRecorders[slotKey].url) {
+            URL.revokeObjectURL(activeRecorders[slotKey].url);
+          }
+          delete activeRecorders[slotKey];
+          audioSlot.innerHTML = '';
+          clearBtn.style.display = 'none';
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         5. NAVIGATION, TIPS BANNER & OVERALL PROGRESS
+         ---------------------------------------------------------------------- */
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll('.section-panel').forEach(panel => {
+          panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+        });
+        if (tabName === 'mock') {
+          renderMockStage();
+          renderSummaryStats();
+        }
+        saveState();
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      const tipsBanner = document.getElementById('tipsBanner');
+      const toggleTipsBtn = document.getElementById('toggleTipsBtn');
+      const closeTipsBtn = document.getElementById('closeTipsBtn');
+
+      function syncTipsBanner() {
+        tipsBanner.classList.toggle('hidden', !state.tipsVisible);
+        toggleTipsBtn.classList.toggle('active', state.tipsVisible);
+      }
+
+      toggleTipsBtn.addEventListener('click', () => {
+        state.tipsVisible = !state.tipsVisible;
+        syncTipsBanner();
+        saveState();
+      });
+
+      closeTipsBtn.addEventListener('click', () => {
+        state.tipsVisible = false;
+        syncTipsBanner();
+        saveState();
+      });
+
+      document.getElementById('openSummaryBtn').addEventListener('click', () => {
+        switchTab('mock');
+        document.getElementById('summaryCard').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      function updateProgressUI() {
+        // Total items: 8 (Part 1) + 1 (Part 2) + 1 (Part 3) + 5 (Part 4) = 15
+        const total = 15;
+        let doneCount = 0;
+        PART1_QUESTIONS.forEach(q => { if (state.completed[q.id]) doneCount++; });
+        if (state.completed['p2']) doneCount++;
+        if (state.completed['p3']) doneCount++;
+        PART4_QUESTIONS.forEach(q => { if (state.completed[q.id]) doneCount++; });
+
+        const pct = Math.round((doneCount / total) * 100);
+        document.getElementById('progressText').textContent = `${doneCount} / ${total} Completed`;
+        document.getElementById('progressBarFill').style.width = `${pct}%`;
+      }
+
+      /* ----------------------------------------------------------------------
+         6. PART 1 RENDERING & INTERACTIONS
+         ---------------------------------------------------------------------- */
+      function renderPart1() {
+        const q = PART1_QUESTIONS[state.p1Index];
+        document.getElementById('p1Counter').textContent = `Question ${state.p1Index + 1} of ${PART1_QUESTIONS.length}`;
+        document.getElementById('p1Prompt').textContent = q.question;
+        document.getElementById('p1PhrasesText').textContent = `Useful Starters: ${q.starters}`;
+        document.getElementById('p1ModelText').textContent = `Model B1 Answer: ${q.model}`;
+
+        document.getElementById('p1PrevBtn').disabled = state.p1Index === 0;
+        document.getElementById('p1NextBtn').textContent =
+          state.p1Index === PART1_QUESTIONS.length - 1 ? 'Finish Part 1 →' : 'Next Question →';
+
+        const chk = state.checklists[q.id] || { complete: false, reason: false, example: false };
+        document.getElementById('p1ChkComplete').checked = !!chk.complete;
+        document.getElementById('p1ChkReason').checked = !!chk.reason;
+        document.getElementById('p1ChkExample').checked = !!chk.example;
+        document.getElementById('p1ChkDone').checked = !!state.completed[q.id];
+        document.getElementById('p1Notes').value = state.notes[q.id] || '';
+
+        mountRecorder('p1RecorderContainer', q.id);
+        renderPart1List();
+      }
+
+      function renderPart1List() {
+        const listEl = document.getElementById('p1ListView');
+        listEl.innerHTML = PART1_QUESTIONS.map((item, idx) => {
+          const isDone = !!state.completed[item.id];
+          return `
+            <div class="q-list-item ${isDone ? 'practiced' : ''}">
+              <div style="flex: 1; min-width: 240px;">
+                <div style="font-size: 0.76rem; font-weight: 700; color: var(--teal-600);">QUESTION ${idx + 1}</div>
+                <div style="font-weight: 700; font-size: 1.02rem; color: var(--navy-900);">${item.question}</div>
+              </div>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-sm btn-outline p1-list-speak" data-idx="${idx}">&#128266; Listen</button>
+                <button type="button" class="btn btn-sm btn-primary p1-list-open" data-idx="${idx}">Practice</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.p1-list-speak').forEach(b => {
+          b.addEventListener('click', () => speakText(PART1_QUESTIONS[Number(b.dataset.idx)].question));
+        });
+        listEl.querySelectorAll('.p1-list-open').forEach(b => {
+          b.addEventListener('click', () => {
+            state.p1Index = Number(b.dataset.idx);
+            document.getElementById('p1CardModeBtn').click();
+            renderPart1();
+            saveState();
+          });
+        });
+      }
+
+      document.getElementById('p1CardModeBtn').addEventListener('click', () => {
+        document.getElementById('p1CardModeBtn').classList.add('active');
+        document.getElementById('p1ListModeBtn').classList.remove('active');
+        document.getElementById('p1CardView').style.display = 'block';
+        document.getElementById('p1ListView').style.display = 'none';
+      });
+
+      document.getElementById('p1ListModeBtn').addEventListener('click', () => {
+        document.getElementById('p1ListModeBtn').classList.add('active');
+        document.getElementById('p1CardModeBtn').classList.remove('active');
+        document.getElementById('p1ListView').style.display = 'block';
+        document.getElementById('p1CardView').style.display = 'none';
+      });
+
+      document.getElementById('p1SpeakBtn').addEventListener('click', () => {
+        speakText(PART1_QUESTIONS[state.p1Index].question);
+      });
+
+      document.getElementById('p1ToggleSampleBtn').addEventListener('click', () => {
+        const d = document.getElementById('p1SampleDrawer');
+        d.style.display = d.style.display === 'none' ? 'block' : 'none';
+      });
+
+      document.getElementById('p1PrevBtn').addEventListener('click', () => {
+        if (state.p1Index > 0) {
+          state.p1Index--;
+          renderPart1();
+          saveState();
+        }
+      });
+
+      document.getElementById('p1NextBtn').addEventListener('click', () => {
+        if (state.p1Index < PART1_QUESTIONS.length - 1) {
+          state.p1Index++;
+          renderPart1();
+          saveState();
+        } else {
+          showToast('Great job completing Part 1! Moving to Part 2.');
+          switchTab('part2');
+        }
+      });
+
+      ['p1ChkComplete', 'p1ChkReason', 'p1ChkExample'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          const qId = PART1_QUESTIONS[state.p1Index].id;
+          state.checklists[qId] = {
+            complete: document.getElementById('p1ChkComplete').checked,
+            reason: document.getElementById('p1ChkReason').checked,
+            example: document.getElementById('p1ChkExample').checked
+          };
+          saveState();
+        });
+      });
+
+      document.getElementById('p1ChkDone').addEventListener('change', (e) => {
+        const qId = PART1_QUESTIONS[state.p1Index].id;
+        state.completed[qId] = e.target.checked;
+        renderPart1List();
+        saveState();
+      });
+
+      document.getElementById('p1Notes').addEventListener('input', (e) => {
+        const qId = PART1_QUESTIONS[state.p1Index].id;
+        state.notes[qId] = e.target.value;
+        saveState();
+      });
+
+      /* ----------------------------------------------------------------------
+         7. PART 2 PHOTO RENDERING & 1-MINUTE RING TIMER
+         ---------------------------------------------------------------------- */
+      let p2TimerInterval = null;
+      let p2Remaining = 60;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 58; // ~364.4
+
+      function renderPart2Photo() {
+        const scene = PHOTO_SCENES[state.currentPhoto] || PHOTO_SCENES.restaurant;
+        const frame = document.getElementById('photoFrame');
+        frame.innerHTML = `
+          ${scene.svg}
+          <div class="photo-caption">
+            <span>${scene.title}</span>
+            <span>Candidate Photo Card</span>
+          </div>
+        `;
+        document.querySelectorAll('.photo-choice').forEach(btn => {
+          const active = btn.dataset.photo === state.currentPhoto;
+          btn.classList.toggle('btn-primary', active);
+          btn.classList.toggle('btn-outline', !active);
+        });
+        const restPrompt = document.getElementById('p2RestaurantPrompt');
+        restPrompt.style.opacity = scene.isRestaurant ? '1' : '0.55';
+        document.getElementById('p2ChkDone').checked = !!state.completed['p2'];
+        document.getElementById('p2Notes').value = state.notes['p2'] || '';
+      }
+
+      document.querySelectorAll('.photo-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentPhoto = btn.dataset.photo;
+          renderPart2Photo();
+          saveState();
+        });
+      });
+
+      document.getElementById('togglePhotoHelperBtn').addEventListener('click', () => {
+        const d = document.getElementById('photoHelperDrawer');
+        d.style.display = d.style.display === 'none' ? 'block' : 'none';
+      });
+
+      function updateP2Ring() {
+        const ring = document.getElementById('p2Ring');
+        const secEl = document.getElementById('p2Seconds');
+        secEl.textContent = `${p2Remaining}s`;
+        const offset = RING_CIRCUMFERENCE * (1 - p2Remaining / 60);
+        ring.style.strokeDashoffset = offset;
+        ring.style.stroke = p2Remaining <= 10 ? '#be123c' : '#0d7a6d';
+      }
+
+      document.getElementById('p2StartTimerBtn').addEventListener('click', () => {
+        if (p2TimerInterval) {
+          clearInterval(p2TimerInterval);
+          p2TimerInterval = null;
+          document.getElementById('p2StartTimerBtn').innerHTML = '&#9654; Resume Timer';
+          document.getElementById('p2TimerStatus').textContent = 'Timer paused.';
+          return;
+        }
+        if (p2Remaining <= 0) p2Remaining = 60;
+        document.getElementById('p2StartTimerBtn').innerHTML = '&#10074;&#10074; Pause Timer';
+        document.getElementById('p2TimerStatus').textContent = 'Keep speaking! Describe everything you see.';
+
+        p2TimerInterval = setInterval(() => {
+          p2Remaining--;
+          updateP2Ring();
+          if (p2Remaining <= 0) {
+            clearInterval(p2TimerInterval);
+            p2TimerInterval = null;
+            playGentleChime();
+            speakText('Thank you. That is one minute.');
+            document.getElementById('p2StartTimerBtn').innerHTML = '&#9654; Start 1-Min Timer';
+            document.getElementById('p2TimerStatus').textContent = 'Time is up! Great job speaking for 1 minute.';
+            state.completed['p2'] = true;
+            document.getElementById('p2ChkDone').checked = true;
+            saveState();
+          }
+        }, 1000);
+      });
+
+      document.getElementById('p2ResetTimerBtn').addEventListener('click', () => {
+        clearInterval(p2TimerInterval);
+        p2TimerInterval = null;
+        p2Remaining = 60;
+        updateP2Ring();
+        document.getElementById('p2StartTimerBtn').innerHTML = '&#9654; Start 1-Min Timer';
+        document.getElementById('p2TimerStatus').textContent = 'Speak continuously until the chime rings at 0s.';
+      });
+
+      document.getElementById('p2ChkDone').addEventListener('change', (e) => {
+        state.completed['p2'] = e.target.checked;
+        saveState();
+      });
+
+      document.getElementById('p2Notes').addEventListener('input', (e) => {
+        state.notes['p2'] = e.target.value;
+        saveState();
+      });
+
+      /* ----------------------------------------------------------------------
+         8. PART 3 COLLABORATIVE DISCUSSION & SIMULATED PARTNER
+         ---------------------------------------------------------------------- */
+      let p3TimerInterval = null;
+      let p3SecondsLeft = 150; // 2m 30s
+
+      function renderPart3() {
+        document.getElementById('p3ChkDone').checked = !!state.completed['p3'];
+        document.getElementById('decGo').value = state.decisions.go || '';
+        document.getElementById('decStay').value = state.decisions.stay || '';
+        document.getElementById('decDo').value = state.decisions.do || '';
+        document.getElementById('decVisit').value = state.decisions.visit || '';
+        syncDecisionNodes();
+        renderPartnerChat();
+      }
+
+      function syncDecisionNodes() {
+        document.getElementById('node-go').classList.toggle('decided', !!state.decisions.go.trim());
+        document.getElementById('node-stay').classList.toggle('decided', !!state.decisions.stay.trim());
+        document.getElementById('node-do').classList.toggle('decided', !!state.decisions.do.trim());
+        document.getElementById('node-visit').classList.toggle('decided', !!state.decisions.visit.trim());
+      }
+
+      [
+        ['decGo', 'go'],
+        ['decStay', 'stay'],
+        ['decDo', 'do'],
+        ['decVisit', 'visit']
+      ].forEach(([elId, key]) => {
+        document.getElementById(elId).addEventListener('input', (e) => {
+          state.decisions[key] = e.target.value;
+          syncDecisionNodes();
+          saveState();
+        });
+      });
+
+      function renderPartnerChat() {
+        const log = document.getElementById('partnerChatLog');
+        log.innerHTML = state.partnerHistory.map(msg => {
+          const isPartner = msg.speaker.startsWith('Alex');
+          return `
+            <div class="bubble ${isPartner ? 'partner' : 'student'}">
+              <div class="bubble-meta">${msg.speaker}</div>
+              <div>${escapeHtml(msg.text)}</div>
+            </div>
+          `;
+        }).join('');
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      document.getElementById('nextPartnerTurnBtn').addEventListener('click', () => {
+        const input = document.getElementById('studentTurnInput');
+        const spokenSummary = input.value.trim() || '(Spoke response aloud & asked partner a follow-up question)';
+        state.partnerHistory.push({ speaker: 'You (Candidate)', text: spokenSummary });
+        input.value = '';
+
+        if (state.partnerTurnIdx < PARTNER_TURNS.length - 1) {
+          state.partnerTurnIdx++;
+          const nextMsg = PARTNER_TURNS[state.partnerTurnIdx];
+          state.partnerHistory.push(nextMsg);
+          speakText(nextMsg.text);
+        } else {
+          const closing = {
+            speaker: 'Alex (Exam Partner)',
+            text: 'Awesome! I completely agree with our plan. That sounds like an unforgettable trip!'
+          };
+          state.partnerHistory.push(closing);
+          speakText(closing.text);
+          state.completed['p3'] = true;
+          document.getElementById('p3ChkDone').checked = true;
+          showToast('Decision reached! Part 3 marked as practiced.');
+        }
+        renderPartnerChat();
+        saveState();
+      });
+
+      document.getElementById('p3ResetPartnerBtn').addEventListener('click', () => {
+        state.partnerTurnIdx = 0;
+        state.partnerHistory = [PARTNER_TURNS[0]];
+        renderPartnerChat();
+        speakText(PARTNER_TURNS[0].text);
+        saveState();
+      });
+
+      document.getElementById('p3TimerBtn').addEventListener('click', () => {
+        const badge = document.getElementById('p3TimerBadge');
+        const btn = document.getElementById('p3TimerBtn');
+        if (p3TimerInterval) {
+          clearInterval(p3TimerInterval);
+          p3TimerInterval = null;
+          btn.innerHTML = '&#9654; Resume Timer';
+          return;
+        }
+        if (p3SecondsLeft <= 0) p3SecondsLeft = 150;
+        btn.innerHTML = '&#10074;&#10074; Pause';
+        p3TimerInterval = setInterval(() => {
+          p3SecondsLeft--;
+          const mins = String(Math.floor(p3SecondsLeft / 60)).padStart(2, '0');
+          const secs = String(p3SecondsLeft % 60).padStart(2, '0');
+          badge.textContent = `${mins}:${secs}`;
+          if (p3SecondsLeft <= 0) {
+            clearInterval(p3TimerInterval);
+            p3TimerInterval = null;
+            playGentleChime();
+            btn.innerHTML = '&#9654; Start 2:30 Timer';
+            showToast('2 minutes 30 seconds complete!');
+          }
+        }, 1000);
+      });
+
+      document.getElementById('p3ChkDone').addEventListener('change', (e) => {
+        state.completed['p3'] = e.target.checked;
+        saveState();
+      });
+
+      /* ----------------------------------------------------------------------
+         9. PART 4 GENERAL CONVERSATION RENDERING
+         ---------------------------------------------------------------------- */
+      function renderPart4() {
+        const q = PART4_QUESTIONS[state.p4Index];
+        document.getElementById('p4Counter').textContent =
+          `Topic Question ${state.p4Index + 1} of ${PART4_QUESTIONS.length} • Travelling and Holidays`;
+        document.getElementById('p4Prompt').textContent = q.question;
+        document.getElementById('p4ExtendText').textContent = `Strategy: ${q.extend}`;
+        document.getElementById('p4ModelText').textContent = `Model B1 Response: ${q.model}`;
+
+        document.getElementById('p4PrevBtn').disabled = state.p4Index === 0;
+        document.getElementById('p4NextBtn').textContent =
+          state.p4Index === PART4_QUESTIONS.length - 1 ? 'View Readiness Summary →' : 'Next Question →';
+
+        const chk = state.checklists[q.id] || { complete: false, reason: false, example: false };
+        document.getElementById('p4ChkComplete').checked = !!chk.complete;
+        document.getElementById('p4ChkReason').checked = !!chk.reason;
+        document.getElementById('p4ChkExample').checked = !!chk.example;
+        document.getElementById('p4ChkDone').checked = !!state.completed[q.id];
+        document.getElementById('p4Notes').value = state.notes[q.id] || '';
+
+        mountRecorder('p4RecorderContainer', q.id);
+        renderPart4List();
+      }
+
+      function renderPart4List() {
+        const listEl = document.getElementById('p4ListView');
+        listEl.innerHTML = PART4_QUESTIONS.map((item, idx) => {
+          const isDone = !!state.completed[item.id];
+          return `
+            <div class="q-list-item ${isDone ? 'practiced' : ''}">
+              <div style="flex: 1; min-width: 240px;">
+                <div style="font-size: 0.76rem; font-weight: 700; color: var(--teal-600);">DISCUSSION QUESTION ${idx + 1}</div>
+                <div style="font-weight: 700; font-size: 1.02rem; color: var(--navy-900);">${item.question}</div>
+              </div>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-sm btn-outline p4-list-speak" data-idx="${idx}">&#128266; Listen</button>
+                <button type="button" class="btn btn-sm btn-primary p4-list-open" data-idx="${idx}">Practice</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.p4-list-speak').forEach(b => {
+          b.addEventListener('click', () => speakText(PART4_QUESTIONS[Number(b.dataset.idx)].question));
+        });
+        listEl.querySelectorAll('.p4-list-open').forEach(b => {
+          b.addEventListener('click', () => {
+            state.p4Index = Number(b.dataset.idx);
+            document.getElementById('p4CardModeBtn').click();
+            renderPart4();
+            saveState();
+          });
+        });
+      }
+
+      document.getElementById('p4CardModeBtn').addEventListener('click', () => {
+        document.getElementById('p4CardModeBtn').classList.add('active');
+        document.getElementById('p4ListModeBtn').classList.remove('active');
+        document.getElementById('p4CardView').style.display = 'block';
+        document.getElementById('p4ListView').style.display = 'none';
+      });
+
+      document.getElementById('p4ListModeBtn').addEventListener('click', () => {
+        document.getElementById('p4ListModeBtn').classList.add('active');
+        document.getElementById('p4CardModeBtn').classList.remove('active');
+        document.getElementById('p4ListView').style.display = 'block';
+        document.getElementById('p4CardView').style.display = 'none';
+      });
+
+      document.getElementById('p4SpeakBtn').addEventListener('click', () => {
+        speakText(PART4_QUESTIONS[state.p4Index].question);
+      });
+
+      document.getElementById('p4ToggleExtendBtn').addEventListener('click', () => {
+        const d = document.getElementById('p4ExtendDrawer');
+        d.style.display = d.style.display === 'none' ? 'block' : 'none';
+      });
+
+      document.getElementById('p4PrevBtn').addEventListener('click', () => {
+        if (state.p4Index > 0) {
+          state.p4Index--;
+          renderPart4();
+          saveState();
+        }
+      });
+
+      document.getElementById('p4NextBtn').addEventListener('click', () => {
+        if (state.p4Index < PART4_QUESTIONS.length - 1) {
+          state.p4Index++;
+          renderPart4();
+          saveState();
+        } else {
+          switchTab('mock');
+        }
+      });
+
+      ['p4ChkComplete', 'p4ChkReason', 'p4ChkExample'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          const qId = PART4_QUESTIONS[state.p4Index].id;
+          state.checklists[qId] = {
+            complete: document.getElementById('p4ChkComplete').checked,
+            reason: document.getElementById('p4ChkReason').checked,
+            example: document.getElementById('p4ChkExample').checked
+          };
+          saveState();
+        });
+      });
+
+      document.getElementById('p4ChkDone').addEventListener('change', (e) => {
+        const qId = PART4_QUESTIONS[state.p4Index].id;
+        state.completed[qId] = e.target.checked;
+        renderPart4List();
+        saveState();
+      });
+
+      document.getElementById('p4Notes').addEventListener('input', (e) => {
+        const qId = PART4_QUESTIONS[state.p4Index].id;
+        state.notes[qId] = e.target.value;
+        saveState();
+      });
+
+      /* ----------------------------------------------------------------------
+         10. FULL MOCK EXAM SEQUENTIAL FLOW & SUMMARY
+         ---------------------------------------------------------------------- */
+      let mockStep = 0;
+      let mockP1Pick = [PART1_QUESTIONS[0], PART1_QUESTIONS[4], PART1_QUESTIONS[6]];
+      let mockP4Pick = [PART4_QUESTIONS[0], PART4_QUESTIONS[2]];
+
+      function renderMockStage() {
+        document.querySelectorAll('#mockStepper .mock-step').forEach((el, idx) => {
+          el.classList.remove('current', 'done');
+          if (idx < mockStep) el.classList.add('done');
+          if (idx === mockStep) el.classList.add('current');
+        });
+
+        const stage = document.getElementById('mockStageContent');
+
+        if (mockStep === 0) {
+          stage.innerHTML = `
+            <div class="q-counter">Mock Exam • Step 1 of 4: Part 1 Interview</div>
+            <div class="q-prompt">Answer these 3 examiner interview questions out loud in complete sentences:</div>
+            <ul class="prompt-list" style="margin-bottom: 1rem;">
+              ${mockP1Pick.map(q => `
+                <li>
+                  <span><strong>${q.question}</strong></span>
+                  <button type="button" class="btn btn-sm btn-outline mock-speak" data-q="${q.question}">&#128266; Listen</button>
+                </li>
+              `).join('')}
+            </ul>
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-teal" id="mockSpeakAllP1">&#128266; Read All 3 Questions</button>
+              <button type="button" class="btn btn-primary" id="mockNextStepBtn">Complete Part 1 &amp; Go to Part 2 &rarr;</button>
+            </div>
+          `;
+          stage.querySelectorAll('.mock-speak').forEach(b => {
+            b.addEventListener('click', () => speakText(b.dataset.q));
+          });
+          document.getElementById('mockSpeakAllP1').addEventListener('click', () => {
+            speakText(mockP1Pick.map(q => q.question).join(' ... '));
+          });
+          document.getElementById('mockNextStepBtn').addEventListener('click', () => {
+            mockStep = 1;
+            renderMockStage();
+          });
+        } else if (mockStep === 1) {
+          stage.innerHTML = `
+            <div class="q-counter">Mock Exam • Step 2 of 4: Part 2 Photograph (1 Minute)</div>
+            <div class="q-prompt">Describe the Restaurant Photograph for 1 full minute.</div>
+            <div style="max-width: 460px; margin-bottom: 1rem;" class="photo-frame">
+              ${PHOTO_SCENES.restaurant.svg}
+            </div>
+            <p style="margin-bottom: 1rem; color: var(--slate-700);">
+              Cover: what you can see, the people, what activity they are doing, the background, and <strong>what the people are eating</strong>.
+            </p>
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-teal" id="mockSpeakP2">&#128266; Examiner Prompt</button>
+              <button type="button" class="btn btn-primary" id="mockNextStepBtn">Complete Part 2 &amp; Go to Part 3 &rarr;</button>
+            </div>
+          `;
+          document.getElementById('mockSpeakP2').addEventListener('click', () => {
+            speakText('Please tell us what you can see in the photograph. Talk about the people, what they are eating, and what you can see in the background.');
+          });
+          document.getElementById('mockNextStepBtn').addEventListener('click', () => {
+            state.completed['p2'] = true;
+            saveState();
+            mockStep = 2;
+            renderMockStage();
+          });
+        } else if (mockStep === 2) {
+          stage.innerHTML = `
+            <div class="q-counter">Mock Exam • Step 3 of 4: Part 3 Collaborative Discussion</div>
+            <div class="q-prompt">“You have just received free airline tickets. Decide together where to go, where to stay, what to do and which places to visit.”</div>
+            <p style="margin-bottom: 1rem; color: var(--slate-700);">
+              Ask your partner: <em>Where would you like to go? Where could we stay? What activities could we do? Which places should we visit? What do you think? Do you agree?</em>
+            </p>
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-teal" id="mockSpeakP3">&#128266; Examiner Prompt</button>
+              <button type="button" class="btn btn-primary" id="mockNextStepBtn">Complete Part 3 &amp; Go to Part 4 &rarr;</button>
+            </div>
+          `;
+          document.getElementById('mockSpeakP3').addEventListener('click', () => {
+            speakText('You have just received free airline tickets. Decide together where to go, where to stay, what to do and which places to visit.');
+          });
+          document.getElementById('mockNextStepBtn').addEventListener('click', () => {
+            state.completed['p3'] = true;
+            saveState();
+            mockStep = 3;
+            renderMockStage();
+          });
+        } else if (mockStep === 3) {
+          stage.innerHTML = `
+            <div class="q-counter">Mock Exam • Step 4 of 4: Part 4 General Conversation (Travelling &amp; Holidays)</div>
+            <div class="q-prompt">Discuss these final questions with reasons and examples:</div>
+            <ul class="prompt-list" style="margin-bottom: 1rem;">
+              ${mockP4Pick.map(q => `
+                <li>
+                  <span><strong>${q.question}</strong></span>
+                  <button type="button" class="btn btn-sm btn-outline mock-speak" data-q="${q.question}">&#128266; Listen</button>
+                </li>
+              `).join('')}
+            </ul>
+            <button type="button" class="btn btn-teal" id="mockFinishBtn">&#10004; Finish Mock Exam</button>
+          `;
+          stage.querySelectorAll('.mock-speak').forEach(b => {
+            b.addEventListener('click', () => speakText(b.dataset.q));
+          });
+          document.getElementById('mockFinishBtn').addEventListener('click', () => {
+            mockStep = 4;
+            playGentleChime();
+            renderMockStage();
+            renderSummaryStats();
+          });
+        } else {
+          stage.innerHTML = `
+            <div class="q-counter" style="color: var(--teal-600);">Mock Exam Completed!</div>
+            <div class="q-prompt">Well done! You have practised all four parts of the Cambridge B1 Preliminary for Schools Speaking Exam.</div>
+            <p style="color: var(--slate-700); margin-bottom: 1rem;">
+              Remember on exam day: speak clearly, use complete sentences, give reasons and examples, and interact politely with your partner in Part 3.
+            </p>
+            <button type="button" class="btn btn-primary" id="mockAgainBtn">&#8634; Run Another Mock Exam</button>
+          `;
+          document.getElementById('mockAgainBtn').addEventListener('click', () => {
+            mockStep = 0;
+            renderMockStage();
+          });
+        }
+      }
+
+      document.getElementById('restartMockBtn').addEventListener('click', () => {
+        mockStep = 0;
+        renderMockStage();
+      });
+
+      function renderSummaryStats() {
+        const p1Done = PART1_QUESTIONS.filter(q => state.completed[q.id]).length;
+        const p4Done = PART4_QUESTIONS.filter(q => state.completed[q.id]).length;
+        const notesCount = Object.values(state.notes).filter(v => v && v.trim().length > 0).length;
+
+        document.getElementById('summaryStatsGrid').innerHTML = `
+          <div class="stat-card">
+            <div class="stat-val">${p1Done} / 8</div>
+            <div class="stat-lbl">Part 1 Interview Questions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">${state.completed['p2'] ? 'Ready' : 'Pending'}</div>
+            <div class="stat-lbl">Part 2 Photo Description (1m)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">${state.completed['p3'] ? 'Ready' : 'Pending'}</div>
+            <div class="stat-lbl">Part 3 Collaborative Task</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">${p4Done} / 5</div>
+            <div class="stat-lbl">Part 4 Holiday Questions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">${notesCount}</div>
+            <div class="stat-lbl">Saved Study Notes</div>
+          </div>
+        `;
+      }
+
+      document.getElementById('resetAllProgressBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = JSON.parse(JSON.stringify(defaultState));
+        initApp();
+        showToast('All practice progress and notes have been reset.');
+      });
+
+      /* ----------------------------------------------------------------------
+         11. GLOBAL INLINE SPEAK BUTTONS & INITIALIZATION
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.speak-inline').forEach(btn => {
+        btn.addEventListener('click', () => {
+          speakText(btn.dataset.text);
+        });
+      });
+
+      function initApp() {
+        syncTipsBanner();
+        updateProgressUI();
+        renderPart1();
+        renderPart2Photo();
+        updateP2Ring();
+        mountRecorder('p2RecorderContainer', 'p2_photo');
+        renderPart3();
+        mountRecorder('p3RecorderContainer', 'p3_discussion');
+        renderPart4();
+        renderMockStage();
+        renderSummaryStats();
+        switchTab(state.activeTab || 'part1');
+      }
+
+      window.addEventListener('DOMContentLoaded', initApp);
+    })();
+  </script>
+</body>
+</html>
